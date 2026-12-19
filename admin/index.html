@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RASA MOTOR | Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand">R<span>M</span></div>
+      <h1>RASA MOTOR</h1>
+      <p>مدیریت اختصاصی مجموعه</p>
+      <input id="email" type="email" placeholder="ایمیل مدیر" required>
+      <input id="password" type="password" placeholder="رمز عبور" required>
+      <button type="submit">ورود به پنل</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </div>
+
+  <div id="adminApp" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">R<span>M</span></div>
+      <h2>RASA MOTOR</h2>
+      <p class="side-caption">ADMINISTRATION</p>
+
+      <button class="nav-item active" data-page="dashboard">◈ داشبورد</button>
+      <button class="nav-item" data-page="cars">🚘 خودروها</button>
+      <button class="nav-item" data-page="requests">✉ درخواست مشتریان</button>
+
+      <button id="logoutBtn" class="logout">خروج از حساب</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">CONTROL CENTER</span>
+          <h1 id="pageTitle">داشبورد مدیریت</h1>
+        </div>
+        <span class="admin-tag">ADMIN</span>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="stats">
+          <div class="stat-card">
+            <span>تعداد خودروها</span>
+            <strong id="carsCount">۰</strong>
+          </div>
+          <div class="stat-card">
+            <span>درخواست‌ها</span>
+            <strong id="requestsCount">۰</strong>
+          </div>
+          <div class="stat-card">
+            <span>در انتظار بررسی</span>
+            <strong id="pendingCount">۰</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>وضعیت مجموعه</h2>
+          <p>به پنل مدیریت RASA MOTOR خوش آمدید.</p>
+          <p class="muted">اطلاعات این بخش از پایگاه داده دریافت می‌شود.</p>
+        </div>
+      </section>
+
+      <section id="carsPage" class="page" hidden>
+        <div class="section-heading">
+          <h2>مدیریت خودروها</h2>
+          <button id="newCarBtn">+ افزودن خودرو</button>
+        </div>
+
+        <form id="carForm" class="panel form-grid" hidden>
+          <h2 id="carFormTitle">افزودن خودرو</h2>
+          <input type="hidden" id="carId">
+
+          <label>عنوان خودرو
+            <input id="carTitle" required placeholder="مثلاً Mercedes-Benz C200">
+          </label>
+          <label>برند
+            <input id="carBrand" placeholder="Mercedes-Benz">
+          </label>
+          <label>مدل
+            <input id="carModel" placeholder="C200">
+          </label>
+          <label>سال ساخت
+            <input id="carYear" type="number" placeholder="2024">
+          </label>
+          <label>قیمت
+            <input id="carPrice" type="number" min="0" placeholder="قیمت به تومان">
+          </label>
+          <label>کارکرد
+            <input id="carMileage" type="number" min="0" placeholder="کیلومتر">
+          </label>
+          <label>رنگ
+            <input id="carColor" placeholder="مشکی">
+          </label>
+          <label>وضعیت
+            <select id="carStatus">
+              <option value="available">موجود</option>
+              <option value="sold">فروخته شده</option>
+              <option value="reserved">رزرو شده</option>
+            </select>
+          </label>
+          <label class="full">تصویر خودرو
+            <input id="carImage" type="file" accept="image/*">
+          </label>
+          <label class="full">توضیحات
+            <textarea id="carDescription" rows="4"></textarea>
+          </label>
+
+          <div class="form-actions full">
+            <button type="submit">ذخیره خودرو</button>
+            <button type="button" id="cancelCarBtn" class="secondary">انصراف</button>
+          </div>
+          <p id="carMessage" class="message full"></p>
+        </form>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان خودرو</th>
+                <th>برند</th>
+                <th>قیمت</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="carsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="requestsPage" class="page" hidden>
+        <h2>درخواست‌های مشتریان</h2>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نام مشتری</th>
+                <th>شماره تماس</th>
+                <th>پیام</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p id="globalMessage" class="message"></p>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

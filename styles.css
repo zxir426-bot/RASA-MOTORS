@@ -1,13 +1,18 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   --bg: #090a0d;
   --panel: #14161b;
+  --panel-alt: #101216;
   --red: #e52c36;
   --white: #f7f7f8;
   --muted: #a4a7af;
   --line: rgba(255,255,255,.1);
+  --input-bg: #090a0d;
+  --input-color: #fff;
   --font: 'Vazirmatn', sans-serif;
+  --shadow: 0 20px 60px rgba(0,0,0,.2);
 }
 
 * {
@@ -16,7 +21,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -25,6 +30,19 @@ body {
   color: var(--white);
   font-family: var(--font);
   overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+body[data-theme="light"] {
+  --bg: #f4f5f7;
+  --panel: #fff;
+  --panel-alt: #e9ebef;
+  --white: #17191e;
+  --muted: #737782;
+  --line: rgba(20,25,35,.12);
+  --input-bg: #fff;
+  --input-color: #17191e;
+  --shadow: 0 20px 60px rgba(20,25,35,.07);
 }
 
 a {
@@ -44,17 +62,21 @@ button, a {
 
 .site-header {
   min-height: 78px;
-  padding: 12px 6%;
+  padding: 12px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   position: sticky;
   top: 0;
   z-index: 100;
   background: rgba(9,10,13,.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(15px);
+}
+
+body[data-theme="light"] .site-header {
+  background: rgba(255,255,255,.95);
 }
 
 .brand {
@@ -76,7 +98,6 @@ button, a {
   font-size: 15px;
   font-weight: 900;
   letter-spacing: -1px;
-  white-space: nowrap;
 }
 
 .brand-copy {
@@ -100,9 +121,13 @@ button, a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 23px;
   font-size: 13px;
   color: #d0d0d3;
+}
+
+body[data-theme="light"] .main-nav {
+  color: #343840;
 }
 
 .main-nav a {
@@ -115,27 +140,57 @@ button, a {
 
 .header-cta {
   background: var(--red);
-  padding: 12px 19px;
+  color: white;
+  padding: 12px 17px;
   border-radius: 7px;
   font-size: 12px;
   white-space: nowrap;
+}
+
+/* THEME BUTTON */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--white);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .25s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+#themeIcon {
+  color: var(--red);
+  font-size: 17px;
 }
 
 .menu-toggle {
   display: none;
   background: transparent;
   border: 1px solid var(--line);
-  color: white;
+  color: var(--white);
   padding: 7px 12px;
   border-radius: 7px;
   font-size: 22px;
+  cursor: pointer;
 }
 
 /* HERO */
 
 .hero {
   min-height: 590px;
-  padding: 80px 8%;
+  padding: 80px 9%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -143,6 +198,12 @@ button, a {
   background:
     radial-gradient(ellipse at 75% 50%, rgba(229,44,54,.17), transparent 50%),
     linear-gradient(120deg,#090a0d,#15171d);
+}
+
+body[data-theme="light"] .hero {
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(229,44,54,.09), transparent 50%),
+    linear-gradient(120deg,#fff,#f0f1f4);
 }
 
 .hero-copy {
@@ -213,6 +274,11 @@ button, a {
   color: white;
 }
 
+body[data-theme="light"] .btn-outline {
+  color: #20232a;
+  border-color: #c8cbd2;
+}
+
 .btn-outline:hover {
   border-color: var(--red);
   background: rgba(229,44,54,.1);
@@ -252,7 +318,7 @@ button, a {
   object-fit: cover;
   border-radius: 15px;
   filter: contrast(1.05);
-  box-shadow: 0 25px 70px rgba(0,0,0,.4);
+  box-shadow: var(--shadow);
 }
 
 /* QUICK ACTIONS */
@@ -261,8 +327,8 @@ button, a {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 15px;
-  padding: 30px 7%;
-  background: #101216;
+  padding: 30px 9%;
+  background: var(--panel-alt);
 }
 
 .quick-actions a {
@@ -297,7 +363,7 @@ button, a {
 /* GENERAL SECTIONS */
 
 .section {
-  padding: 95px 7%;
+  padding: 95px 9%;
 }
 
 .section-heading {
@@ -338,11 +404,11 @@ button, a {
 
 .search-box input {
   width: 100%;
-  background: var(--panel);
+  background: var(--input-bg);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 13px;
-  color: white;
+  color: var(--input-color);
   outline: none;
 }
 
@@ -359,7 +425,7 @@ button, a {
 .filter {
   background: var(--panel);
   border: 1px solid var(--line);
-  color: #ccc;
+  color: var(--muted);
   border-radius: 7px;
   padding: 9px 16px;
   cursor: pointer;
@@ -420,6 +486,7 @@ button, a {
   top: 12px;
   left: 12px;
   background: var(--red);
+  color: white;
   padding: 6px 10px;
   border-radius: 5px;
   font-size: 10px;
@@ -452,9 +519,9 @@ button, a {
 
 .car-link {
   display: block;
-  background: #1c1f26;
+  background: var(--panel-alt);
   padding: 15px;
-  color: white;
+  color: var(--white);
   font-size: 12px;
   text-align: center;
   transition: .2s;
@@ -462,6 +529,7 @@ button, a {
 
 .car-link:hover {
   background: var(--red);
+  color: white;
 }
 
 .empty-state {
@@ -482,6 +550,10 @@ button, a {
   align-items: center;
   justify-content: space-between;
   gap: 25px;
+}
+
+body[data-theme="light"] .sell-section {
+  background: linear-gradient(120deg,#fff,#f0f1f4);
 }
 
 .sell-section h2 {
@@ -544,7 +616,7 @@ button, a {
 /* CONTACT */
 
 .contact-section {
-  background: #121419;
+  background: var(--panel-alt);
   padding: 85px 9%;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -566,7 +638,7 @@ button, a {
 .contact-form label {
   display: grid;
   gap: 8px;
-  color: #d2d3d7;
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -574,11 +646,11 @@ button, a {
 .contact-form textarea,
 .contact-form select {
   width: 100%;
-  background: #090a0d;
-  border: 1px solid #30333b;
+  background: var(--input-bg);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 13px;
-  color: white;
+  color: var(--input-color);
   outline: none;
 }
 
@@ -589,7 +661,8 @@ button, a {
 }
 
 .contact-form select option {
-  background: #14161b;
+  background: var(--panel);
+  color: var(--white);
 }
 
 .contact-form textarea {
@@ -610,7 +683,7 @@ button, a {
 /* FOOTER */
 
 .footer {
-  padding: 35px 7%;
+  padding: 35px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -625,9 +698,39 @@ button, a {
 }
 
 .footer > span {
-  color: #777;
+  color: var(--muted);
   font-size: 9px;
   direction: ltr;
+}
+
+/* CONTACT FLOAT */
+
+.contact-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.call-btn,
+.whatsapp-btn {
+  padding: 11px 15px;
+  border-radius: 8px;
+  color: white;
+  font-size: 11px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.call-btn {
+  background: var(--red);
+}
+
+.whatsapp-btn {
+  background: #168b55;
 }
 
 /* BACK TO TOP */
@@ -663,7 +766,7 @@ button, a {
   }
 
   .main-nav {
-    gap: 13px;
+    gap: 12px;
     font-size: 11px;
   }
 
@@ -686,6 +789,7 @@ button, a {
   .site-header {
     min-height: 68px;
     padding: 10px 5%;
+    gap: 9px;
   }
 
   .brand-mark {
@@ -703,6 +807,17 @@ button, a {
 
   .menu-toggle {
     display: block;
+    order: 3;
+  }
+
+  .theme-toggle {
+    padding: 8px 9px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .header-cta {
+    display: none;
   }
 
   .main-nav {
@@ -712,7 +827,7 @@ button, a {
     right: 0;
     left: 0;
     padding: 15px 6%;
-    background: #111318;
+    background: var(--panel);
     border-bottom: 1px solid var(--line);
     flex-direction: column;
     align-items: stretch;
@@ -879,6 +994,17 @@ button, a {
   .footer p {
     margin: 0;
   }
+
+  .contact-float {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .call-btn,
+  .whatsapp-btn {
+    font-size: 10px;
+    padding: 9px 11px;
+  }
 }
 
 /* ACCESSIBILITY */
@@ -892,82 +1018,3 @@ button, a {
     transition-duration: .01ms !important;
   }
 }
-/* BETTER SPACING */
-.section,
-.hero,
-.contact-section {
-  padding-left: max(7%, calc((100% - 1200px) / 2));
-  padding-right: max(7%, calc((100% - 1200px) / 2));
-}
-
-.site-header {
-  padding-left: 7%;
-  padding-right: 7%;
-}
-
-.quick-actions {
-  padding-left: 8%;
-  padding-right: 8%;
-}
-
-.footer {
-  padding-left: 7%;
-  padding-right: 7%;
-}
-
-@media (max-width: 650px) {
-  .hero,
-  .section,
-  .contact-section {
-    padding-left: 7%;
-    padding-right: 7%;
-  }
-
-  .quick-actions {
-    padding-left: 7%;
-    padding-right: 7%;
-  }
-}/* EXTRA PAGE SPACING */
-
-.hero,
-.section,
-.contact-section {
-  padding-left: 9%;
-  padding-right: 9%;
-}
-
-.site-header,
-.footer {
-  padding-left: 8%;
-  padding-right: 8%;
-}
-
-.quick-actions {
-  padding-left: 9%;
-  padding-right: 9%;
-}
-
-@media (max-width: 650px) {
-  .hero,
-  .section,
-  .contact-section {
-    padding-left: 8%;
-    padding-right: 8%;
-  }
-
-  .quick-actions {
-    padding-left: 8%;
-    padding-right: 8%;
-  }
-}
-<div class="contact-float">
-  <a href="tel:09120209702" class="call-btn">
-    ☎ تماس با رسا موتور
-  </a>
-
-  <a href="https://wa.me/989120209702" 
-     class="whatsapp-btn" 
-     target="_blank">
-    پیام در واتساپ
-  </a>
-</div>
